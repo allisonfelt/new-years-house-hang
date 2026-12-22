@@ -12,6 +12,7 @@ socks, straighten the bookshelf, water the plant, clink the glasses.
 - `room.webp`: the painted room with the movable pieces lifted out.
 - `t-*.webp`: the movable pieces, cut from the painting. The watering can, the wine
   stream and small patches of the bookshelf were made to match.
+- `shoeA.webp`, `shoeB.webp`: the sneakers that walk across the bottom.
 - `i-*.png`: the pieces scattered around the text.
 - `preview.jpg`: the link preview picture (vertical). `thumb.jpg`: a wide version. `line.webp`, `bubbles.webp`: the gold streamer and champagne bubbles, made to match the painting. `favicon.png`: the clinking glasses.
 - `source/painting.jpg`: the original painting, for cutting out more pieces.

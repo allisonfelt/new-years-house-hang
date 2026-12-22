@@ -24,7 +24,7 @@ html,body{height:100%}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 button{touch-action:manipulation}
 body{margin:0;background:#f4ecdd;color:#3a2a1c;font:400 16.5px/1.4 "Courier Prime","Courier New",monospace}
-main{--w:min(100vw - 40px,520px,max(280px,(100svh - 220px)*.851));position:relative;overflow:hidden;min-height:100%;padding:max(20px,4svh) 20px 142px;display:flex;flex-direction:column;align-items:center;gap:22px}
+main{--w:min(100vw - 40px,520px,max(280px,(100svh - 220px)*.851));position:relative;overflow:hidden;min-height:100%;padding:max(20px,4svh) 20px 180px;display:flex;flex-direction:column;align-items:center;gap:22px}
 #card{position:relative;width:var(--w);aspect-ratio:1468/1725;}
 #card img{display:block;width:100%;height:100%}
 #card i{position:absolute;left:22%;top:47%;width:230vmax;height:230vmax;margin:-115vmax;pointer-events:none;transition:opacity 1.6s ease-out}
@@ -84,12 +84,15 @@ h1 span{display:block}h1 span+span{color:#a81f2b;transform:translateX(5%)}
 .live #laptop::before{opacity:1}
 .puff{position:absolute;pointer-events:none;width:10px;height:10px;background:url(bubbles.webp) 0 0/500% 100%}
 #card .steam{position:absolute;left:53.7%;top:75%;width:2.45%;height:auto;pointer-events:none}
-#bye{position:absolute;left:0;right:0;bottom:62px;margin:0;text-align:center;pointer-events:none;visibility:hidden;transform:translateY(130px) rotate(7deg);transition:transform .6s cubic-bezier(.3,1.7,.5,1),visibility 0s .6s;}
+#walk{position:absolute;left:0;right:0;bottom:36px;height:36px;pointer-events:none;visibility:hidden}
+.on.end #walk{visibility:visible}
+#walk img{position:absolute;left:-60px;bottom:0;width:31px;transform-origin:80% 100%}#walk img:first-child{bottom:3px}
+#bye{position:absolute;left:0;right:0;bottom:106px;margin:0;text-align:center;pointer-events:none;visibility:hidden;transform:translateY(130px) rotate(7deg);transition:transform .6s cubic-bezier(.3,1.7,.5,1),visibility 0s .6s;}
 .on.end #bye{visibility:visible;transform:none;transition-delay:0s}
 @media(max-width:350px){.row{gap:10px}.when{font-size:12px}}
 @media(max-height:480px) and (orientation:landscape){main{--w:min(330px,(100svh - 52px)*.851);padding-top:6px;gap:8px}#cap.top{left:-24%;width:65%;max-width:none}}
 :focus-visible{outline:2px solid #d99a3a;outline-offset:4px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}#walk img{left:calc(50% - 30px)}#walk img:first-child{left:calc(50% + 4px)}}
 </style></head><body>
 <main>
 <div id="card"><img src="room.webp" alt="Watercolor painting: two champagne glasses clinking above 2027 and a cozy living room">
@@ -114,6 +117,7 @@ h1 span{display:block}h1 span+span{color:#a81f2b;transform:translateX(5%)}
 </div>
 </div>
 <p id="bye"><span>Hope to see you there!</span></p>
+<div id="walk" aria-hidden="true"><img src="shoeB.webp" alt=""><img src="shoeA.webp" alt=""></div>
 </main>
 <script>{
 // name: [left, top, width, height] as % of the painting
@@ -129,10 +133,19 @@ card.ondragstart=e=>e.preventDefault();
 $('shelf').insertAdjacentHTML('afterend','<img id="chair" src="t-chair.webp" alt="" style="left:70.77%;top:50.09%;width:21.93%;height:17.55%">');
 const pic=n=>$(n).firstElementChild;
 
-// the note pops up once they reach the bottom
-const atEnd=()=>{if(B.classList.contains('on')&&scrollY+innerHeight>=document.documentElement.scrollHeight-70)B.classList.add('end')};
+// the last line slides in once they reach the bottom, then the sneakers walk past, one foot at a time
+let steps=[],away=true;
+const walk=()=>{steps.forEach(s=>s.cancel());if(calm.matches)return;
+  const W=$('walk').clientWidth,d=Math.max(22,W/26),n=Math.ceil((W+120)/d),ms=260;
+  steps=[...$('walk').children].map((e,k)=>{let x=k*d-d,f=[{transform:`translate(${x}px,0) rotate(0deg)`,offset:0}];
+    for(let i=0;i<n;i++)if(i%2==k){const at=(t,dx,y,r)=>f.push({offset:(i+t)/n,transform:`translate(${x+dx*2*d}px,${y}px) rotate(${r}deg)`});
+      at(0,0,0,0);at(.25,.12,-3,15);at(.6,.62,-7,3);at(.85,.95,-3,-12);at(1,1,0,0);x+=2*d}
+    f.push({offset:1,transform:`translate(${x}px,0) rotate(0deg)`});
+    return e.animate(f,{duration:n*ms,delay:600,fill:'both'})})};
+const atEnd=()=>{if(!B.classList.contains('on'))return;const gap=document.documentElement.scrollHeight-scrollY-innerHeight;
+  if(gap<=70){B.classList.add('end');if(away){away=false;walk()}}else if(gap>420)away=true};
 addEventListener('scroll',atEnd,{passive:true});
-$('lamp').onclick=()=>{const o=B.classList.toggle('on');$('lamp').setAttribute('aria-pressed',o);toys.inert=!o;clearTimeout(wait);say('');if(o){wait=setTimeout(next,120);setTimeout(atEnd,2500)}else B.classList.remove('end')};
+$('lamp').onclick=()=>{const o=B.classList.toggle('on');$('lamp').setAttribute('aria-pressed',o);toys.inert=!o;clearTimeout(wait);say('');if(o){wait=setTimeout(next,120);setTimeout(atEnd,2500)}else{B.classList.remove('end');away=true}};
 
 // one hint at a time: the object glows until it has been played with
 const todo=[['laptop','Check the laptop.',['laptop']],['wine','That glass is empty.',['bottle']],['sock','These socks go together.',['sock1','sock2']],['shelf','That bookshelf is crooked.',['shelf']],['can','The plant looks thirsty.',['can']],['clink','Now clink the glasses!',['flL','flR']]];
