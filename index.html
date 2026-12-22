@@ -84,9 +84,8 @@ h1 span{display:block}h1 span+span{color:#a81f2b;transform:translateX(5%)}
 .live #laptop::before{opacity:1}
 .puff{position:absolute;pointer-events:none;width:14px;height:14px;background:url(bubbles.webp) 0 0/500% 100%}
 #card .steam{position:absolute;left:53.7%;top:75%;width:2.45%;height:auto;pointer-events:none}
-#bye{position:absolute;left:0;right:0;bottom:34px;margin:0;text-align:center;pointer-events:none;visibility:hidden;transform:translateY(130px) rotate(7deg);transition:transform .6s cubic-bezier(.3,1.7,.5,1),visibility 0s .6s;}
-.on.end #bye{visibility:visible;transform:rotate(-2.5deg);transition-delay:0s}
-#bye span{display:inline-block;width:min(304px,88vw);padding:25px 0 24px;background:url(note.webp) 50%/100% 100%;color:#a81f2b;font-weight:700;font-size:17px;line-height:27px}
+#bye{position:absolute;left:0;right:0;bottom:62px;margin:0;text-align:center;pointer-events:none;visibility:hidden;transform:translateY(130px) rotate(7deg);transition:transform .6s cubic-bezier(.3,1.7,.5,1),visibility 0s .6s;}
+.on.end #bye{visibility:visible;transform:none;transition-delay:0s}
 @media(max-width:350px){.row{gap:10px}.when{font-size:12px}}
 @media(max-height:480px) and (orientation:landscape){main{--w:min(330px,(100svh - 52px)*.851);padding-top:6px;gap:8px}#cap.top{left:-24%;width:65%;max-width:none}}
 :focus-visible{outline:2px solid #d99a3a;outline-offset:4px}
