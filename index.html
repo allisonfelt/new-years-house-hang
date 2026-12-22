@@ -63,15 +63,14 @@ h1 span{display:block}h1 span+span{color:#a81f2b;transform:translateX(5%)}
 .drag{z-index:2!important;cursor:grabbing!important}
 .snap{transition:left .45s,top .45s}
 .hint{isolation:isolate}
-.hint::after{inset:-18px!important;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,#ffc52ed9 25%,#ffc52e00);animation:pulse 1.1s ease-in-out infinite}
+.hint::after{inset:-18px!important;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,#ffc52ed9 25%,#ffc52e00);animation:pulse 1.8s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35}}
-.hint img{animation:hop .5s ease-out 2,wig 1.7s ease-in-out 1s infinite}
-@keyframes hop{0%,100%{translate:0 0;scale:1}40%{translate:0 -9px;scale:1.14}75%{translate:0 1px;scale:.98}}
+.hint img{animation:wig 2.4s ease-in-out infinite}
 #card #chair{position:absolute;pointer-events:none}
 #shelf img{transform-origin:75% 100%;transform:rotate(-7deg) matrix(1,.085,-.033,1,0,0)}
 @keyframes wig{0%,84%,100%{rotate:0deg}89%{rotate:-5deg}94%{rotate:4deg}}
 .paired #sock1 img{transform:rotate(-43deg) scaleX(-1)}
-#cap{position:absolute;left:4%;top:88%;margin:0;font-size:16px;font-weight:700;line-height:1.25;max-width:58%;text-wrap:balance;transform-origin:0 50%;z-index:1}
+#cap{position:absolute;left:4%;top:88%;margin:0;font-size:14px;line-height:1.3;max-width:66%;text-wrap:balance;transform-origin:0 50%;z-index:1}
 #bottle{touch-action:none;cursor:grab}#bottle img{transition:transform .4s}
 #wine img{clip-path:inset(100% 0 0 0)}
 #card .stream{position:absolute;pointer-events:none;left:24%;top:70%;width:2.32%;height:5.57%}
@@ -180,7 +179,7 @@ $('mug').onclick=()=>{if(calm.matches)return;for(let i=0;i<5;i++){const v=new Im
 let tick;const midnight=Date.parse('2027-01-01T00:00:00-08:00');
 const count=()=>{let s=Math.floor((midnight-Date.now())/1000);if(s<=0){$('cap').textContent='It is 2027.';return}
   const d=Math.floor(s/86400),z=n=>String(n).padStart(2,'0');s%=86400;$('cap').textContent=`${d?d+(d==1?' day ':' days '):''}${z(Math.floor(s/3600))}:${z(Math.floor(s%3600/60))}:${z(s%60)} to midnight`};
-const say=(t,keep)=>{if(!keep)unglow();if(t)go($('cap'),[{scale:'.8',opacity:0},{scale:'1.08',opacity:1},{scale:'1',opacity:1}],320);clearInterval(tick);tick=0;B.classList.remove('live');$('cap').setAttribute('aria-live','polite');$('cap').textContent=t;$('cap').classList.toggle('top',/^Now clink/.test(t))};
+const say=(t,keep)=>{if(!keep)unglow();if(t)go($('cap'),[{opacity:0},{opacity:1}],250);clearInterval(tick);tick=0;B.classList.remove('live');$('cap').setAttribute('aria-live','polite');$('cap').textContent=t;$('cap').classList.toggle('top',/^Now clink/.test(t))};
 $('laptop').onclick=()=>{clearTimeout(wait);if(tick)return next();say('');done.add('laptop');go(pic('laptop'),rot(0,-3,2,0),400);queue(1500);$('cap').setAttribute('aria-live','off');B.classList.add('live');count();tick=setInterval(count,1000)};
 
 
