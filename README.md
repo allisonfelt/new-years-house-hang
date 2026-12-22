@@ -4,7 +4,7 @@ An interactive party invite made from a hand-painted watercolor card.
 
 The room starts dim. Touch the lamp and it lights up, the details appear, and the
 things in the painting can be played with: check the laptop, pour the wine, pair the
-socks, straighten the bookshelf, water the plant.
+socks, straighten the bookshelf, water the plant, clink the glasses.
 
 ## Files
 
@@ -13,7 +13,7 @@ socks, straighten the bookshelf, water the plant.
 - `t-*.webp`: the movable pieces, cut from the painting. The watering can, the wine
   stream and small patches of the bookshelf were made to match.
 - `i-*.png`: the pieces scattered around the text.
-- `thumb.jpg`: the link preview picture. `favicon.png`: the clinking glasses.
+- `preview.jpg`: the link preview picture (vertical). `thumb.jpg`: a wide version. `line.webp`: the gold streamer. `favicon.png`: the clinking glasses.
 - `source/painting.jpg`: the original painting, for cutting out more pieces.
 
 ## Changing things
