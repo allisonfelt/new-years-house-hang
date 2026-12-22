@@ -24,7 +24,7 @@ html,body{height:100%}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 button{touch-action:manipulation}
 body{margin:0;background:#f4ecdd;color:#3a2a1c;font:400 16.5px/1.4 "Courier Prime","Courier New",monospace}
-main{--w:min(100vw - 40px,520px,max(280px,(100svh - 220px)*.851));position:relative;overflow:hidden;min-height:100%;padding:max(20px,4svh) 20px 130px;display:flex;flex-direction:column;align-items:center;gap:22px}
+main{--w:min(100vw - 40px,520px,max(280px,(100svh - 220px)*.851));position:relative;overflow:hidden;min-height:100%;padding:max(20px,4svh) 20px 142px;display:flex;flex-direction:column;align-items:center;gap:22px}
 #card{position:relative;width:var(--w);aspect-ratio:1468/1725;}
 #card img{display:block;width:100%;height:100%}
 #card i{position:absolute;left:22%;top:47%;width:230vmax;height:230vmax;margin:-115vmax;pointer-events:none;transition:opacity 1.6s ease-out}
@@ -42,7 +42,7 @@ h1 span{display:block}h1 span+span{color:#a81f2b;transform:translateX(5%)}
 .on #info{display:block;animation:in 1.2s .5s both}
 @keyframes in{from{opacity:0}}
 .on #cue{display:none}
-#line{display:block;width:min(62%,240px);height:auto;margin:34px auto 40px}
+.line{display:block;width:min(62%,240px);height:auto;margin:34px auto 40px}
 #info p{margin:0 0 12px;text-wrap:pretty}
 .row{display:flex;align-items:center;gap:16px;margin-bottom:38px;text-align:left}
 #info .row p{margin:0;flex:1}
@@ -82,11 +82,11 @@ h1 span{display:block}h1 span+span{color:#a81f2b;transform:translateX(5%)}
 #laptop::before{content:"";position:absolute;left:45%;top:38%;width:15px;height:15px;margin:-7px;border-radius:50%;background:radial-gradient(#ffe27acc,#ffe27a00 70%);opacity:0;transition:opacity .4s}
 #cap.top{left:7%;top:5%;max-width:36%;text-align:right;transform:rotate(-4deg)}
 .live #laptop::before{opacity:1}
-.puff{position:absolute;pointer-events:none;border-radius:50%;width:5px;height:5px;background:#d3c81c}
+.puff{position:absolute;pointer-events:none;width:14px;height:14px;background:url(bubbles.webp) 0 0/500% 100%}
 #card .steam{position:absolute;left:53.7%;top:75%;width:2.45%;height:auto;pointer-events:none}
-#bye{position:absolute;left:0;right:0;bottom:44px;margin:0;text-align:center;pointer-events:none;visibility:hidden;transform:translateY(130px) rotate(7deg);transition:transform .6s cubic-bezier(.3,1.7,.5,1),visibility 0s .6s;filter:drop-shadow(0 1px 0 #3a2a1c40) drop-shadow(0 5px 7px #3a2a1c38)}
+#bye{position:absolute;left:0;right:0;bottom:34px;margin:0;text-align:center;pointer-events:none;visibility:hidden;transform:translateY(130px) rotate(7deg);transition:transform .6s cubic-bezier(.3,1.7,.5,1),visibility 0s .6s;}
 .on.end #bye{visibility:visible;transform:rotate(-2.5deg);transition-delay:0s}
-#bye span{display:inline-block;padding:15px 24px 14px;background:#fffaf0;color:#a81f2b;font-weight:700;font-size:17px;clip-path:polygon(0 9%,13% 3%,31% 7%,52% 1%,74% 6%,99% 0,100% 38%,98.6% 66%,99.6% 95%,80% 99%,61% 94%,38% 100%,17% 95%,1% 99%,1.6% 60%,.2% 34%)}
+#bye span{display:inline-block;width:min(304px,88vw);padding:25px 0 24px;background:url(note.webp) 50%/100% 100%;color:#a81f2b;font-weight:700;font-size:17px;line-height:27px}
 @media(max-width:350px){.row{gap:10px}.when{font-size:12px}}
 @media(max-height:480px) and (orientation:landscape){main{--w:min(330px,(100svh - 52px)*.851);padding-top:6px;gap:8px}#cap.top{left:-24%;width:65%;max-width:none}}
 :focus-visible{outline:2px solid #d99a3a;outline-offset:4px}
@@ -101,7 +101,7 @@ h1 span{display:block}h1 span+span{color:#a81f2b;transform:translateX(5%)}
 <div id="under" aria-live="polite">
 <p id="cue">Come on in. Touch the lamp.</p>
 <div id="info">
-<img id="line" src="line.webp" alt="" width="600" height="84">
+<img class="line" src="line.webp" alt="" width="600" height="84">
 <h1><span>Let’s kick off</span><span>the new year</span></h1>
 <div class="row"><div class="pile"><img src="i-slippers.png" alt="" style="width:104px;left:-8px;top:-4px;transform:rotate(-14deg)"><img src="i-wine.png" alt="" style="width:34px;left:86px;top:66px;transform:rotate(12deg)"></div>
 <p class="when">Thursday, Dec 31<br>6:00 pm till whenever<br>520 Eugenia Ave</p></div>
@@ -111,6 +111,7 @@ h1 span{display:block}h1 span+span{color:#a81f2b;transform:translateX(5%)}
 <p>Come in sweatpants or sequins, both are perfect.</p></div>
 <div class="row r"><p>There will be snacks aplenty, drinks with and without alcohol, gold balloons, streamers and twinkly lights.</p>
 <div class="pile"><img src="i-glasses.png" alt="" style="width:96px;left:20px;top:-26px;transform:rotate(9deg)"><img src="i-mug.png" alt="" style="width:56px;left:-2px;top:84px;transform:rotate(-10deg)"></div></div>
+<img class="line" src="line.webp" alt="" width="600" height="84" style="margin:64px auto 0;transform:scaleX(-1)">
 </div>
 </div>
 <p id="bye"><span>Hope to see you there!</span></p>
@@ -155,8 +156,8 @@ $('sneak').onclick=()=>go(pic('sneak'),[{transform:'none'},{transform:'translate
 const shuffle=()=>['slipA','slipB'].forEach((n,i)=>go(pic(n),[0,16,0,16,0].map(v=>({transform:`translateX(${v}%)`})),900,{delay:i*220}));
 $('slipA').onclick=$('slipB').onclick=shuffle;
 const clink=()=>{go(pic('flL'),rot(0,-5,7,3,0),900);go(pic('flR'),rot(0,5,-7,-3,0),900);
-  if(!calm.matches)for(let i=0;i<9;i++){const d=document.createElement('span');d.className='puff';d.style.cssText=`left:${47+Math.random()*10}%;top:${3+Math.random()*2}%`;card.append(d);
-    d.animate([{transform:'none',opacity:0},{opacity:1,offset:.2},{transform:`translate(${Math.random()*50-25}px,${-20-Math.random()*22}px)`,opacity:0}],{duration:900,delay:360+Math.random()*250,fill:'both'}).onfinish=()=>d.remove()}};
+  if(!calm.matches)for(let i=0;i<9;i++){const d=document.createElement('span');d.className='puff';d.style.cssText=`left:${45.5+Math.random()*10}%;top:${2+Math.random()*2}%;background-position:${i%5*25}% 0;scale:${.6+Math.random()*.6}`;card.append(d);
+    d.animate([{transform:'none',opacity:0},{opacity:1,offset:.2},{transform:`translate(${Math.random()*50-25}px,${-20-Math.random()*22}px)`,opacity:0}],{duration:1300,delay:360+Math.random()*250,fill:'both'}).onfinish=()=>d.remove()}};
 $('flL').onclick=$('flR').onclick=()=>{unglow();clink();const all=todo.every(([n])=>n=='clink'||done.has(n));done.add('clink');clearTimeout(wait);if(all)setTimeout(()=>say('See you on the 31st.'),700);else wait=setTimeout(next,900)};
 // pour the wine: drag the bottle to the glass or tap it; tapping the glass takes a sip
 let sips=3,pouring=false;const level=()=>pic('wine').style.clipPath=`inset(${[0,38,68,100][sips]}% 0 0 0)`;
